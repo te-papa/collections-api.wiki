@@ -1,5 +1,3 @@
-# Te Papa Collections API - Development roadmap
-
 ## Alpha release - July 2016 (internal prototype)
 
 API infrastructure
