@@ -25,3 +25,5 @@ Humanities
 - Photography
 - Taonga Maori
 - Rare Books
+
+With over 150 years worth of collecting, and evr evolving cataloguing and research practices, like most museums, Te Papa's  documentation around the collections varies from non-existent, paper only, skeletal digital records all the way through to highly researched and described, digitised exemplar records. 
