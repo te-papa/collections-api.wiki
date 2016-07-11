@@ -14,3 +14,14 @@ Natural Science
 - Plants
 - Reptiles and Amphibians
 - Insects
+
+Humanities
+- Collected Archives (archives collected from significant New Zealander's as part of Te Papa's collecting policies)
+- Museum Archives (institutional archives, created by the Colonial Museum, Dominion Museum, National Museum, National Art Gallery, and Te Papa)
+- Art
+- History
+- Pacific Cultures
+- Philatelic
+- Photography
+- Taonga Maori
+- Rare Books
