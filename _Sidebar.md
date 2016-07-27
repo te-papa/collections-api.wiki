@@ -4,6 +4,9 @@
 
 **API Reference**
 
+* [Resource endpoints](http://collections-api.boh.tepapa.govt.nz/)
+* [[Object model|Collections-API-Object-Model]]
+
 ***
 
 **Development Project**
