@@ -19,7 +19,13 @@ You can use the API directly in your application or web browser without authenti
 
 http://collections-api.boh.tepapa.govt.nz/search/?q=kiwi
 
-(Note that this is a prototype only available internally to Te Papa staff.)
+If your browser asks you to save a file, you may need to install an extension 
+so you can view the API response directly in your browser, for example JSONView for 
+[Chrome](https://chrome.google.com/webstore/detail/jsonview/chklaanhfefbnpoihckbnefhakgolnmc?hl=en) |
+[Firefox](https://addons.mozilla.org/en-US/firefox/addon/jsonview/) |
+[Safari](https://extensions.apple.com/details/?id=com.acrogenesis.jsonview-56Q494QF3L).
+
+(Note that this API is a prototype only available internally to Te Papa staff.)
 
 ## Requests
 
@@ -189,5 +195,5 @@ We have added this limit so that we can keep the API platform more stable under 
 To page through large result sets use a `_scroll` endpoint instead:
 * You POST your scroll query and specify how many minutes to keep the 'scroll' alive
 (how long it will take you to consume all the results - the default is 1 minute)
-* The API response contains a 303 status code and a link to your temporary 'scroll' in its `Location` header
+* The API response contains a 303 status code and a link to your temporary 'scroll' in the response's `Location` header
 * Make multiple GET requests against that location to gradually consume all your results (until you receive a 204 'No Content' status code).
