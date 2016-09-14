@@ -138,145 +138,194 @@ record.
   "depicts": [
     {
       "id": "425849",
-      "prefLabel": "Landscape paintings",
+      "type": "Category",
       "title": "Landscape paintings [LCSH TGM I]",
-      "type": "Category"
+      "prefLabel": "Landscape paintings"
     },
     {
       "id": "425061",
-      "prefLabel": "Hills",
+      "type": "Category",
       "title": "Hills [LCSH TGM I]",
-      "type": "Category"
+      "prefLabel": "Hills"
     },
     {
       "id": "422252",
-      "prefLabel": "Clouds",
+      "type": "Category",
       "title": "Clouds [LCSH TGM I]",
-      "type": "Category"
+      "prefLabel": "Clouds"
     },
     {
       "id": "429012",
-      "prefLabel": "Roads",
-      "scopeNote": "For thoroughfares outside of cities, towns, and villages. Search under STREETS for thoroughfares in cities, towns, and villages.",
+      "type": "Category",
       "title": "Roads [LCSH TGM I]",
-      "type": "Category"
+      "prefLabel": "Roads",
+      "scopeNote": "For thoroughfares outside of cities, towns, and villages. Search under STREETS for thoroughfares in cities, towns, and villages."
     },
     {
       "id": "424278",
-      "prefLabel": "Forests",
+      "type": "Category",
       "title": "Forests [LCSH TGM I]",
-      "type": "Category"
+      "prefLabel": "Forests"
     },
     {
       "id": "421093",
-      "prefLabel": "Birds",
+      "type": "Category",
       "title": "Birds [LCSH TGM I]",
-      "type": "Category"
+      "prefLabel": "Birds"
     },
     {
       "id": "2238534",
-      "prefLabel": "Northland",
+      "type": "Place",
       "title": "Northland (New Zealand) [TGN]",
-      "type": "Place"
+      "nation": [
+        "New Zealand"
+      ],
+      "prefLabel": "Northland"
     }
   ],
   "hasRepresentation": [
     {
       "id": "15219",
-      "title": "McCahon, Colin \"Northland Panels\" 1978-0009-1/A-H to H-H",
-      "type": "ImageObject"
+      "type": "ImageObject",
+      "title": "McCahon, Colin \"Northland Panels\" 1978-0009-1\/A-H to H-H",
+      "contentSize": "44093304",
+      "fileFormat": "image\/tiff",
+      "height": "2132",
+      "thumbnail": "http:\/\/collections.tepapa.govt.nz\/APICollection\/media\/15219\/640\/640",
+      "width": "6890"
     },
     {
       "id": "15219",
-      "title": "McCahon, Colin \"Northland Panels\" 1978-0009-1/A-H to H-H",
-      "type": "ImageObject"
+      "type": "ImageObject",
+      "title": "McCahon, Colin \"Northland Panels\" 1978-0009-1\/A-H to H-H",
+      "contentSize": "44093304",
+      "fileFormat": "image\/tiff",
+      "height": "2132",
+      "thumbnail": "http:\/\/collections.tepapa.govt.nz\/APICollection\/media\/15219\/640\/640",
+      "width": "6890"
     }
   ],
-  "identifier": "1978-0009-1/A-H to H-H",
+  "identifier": "1978-0009-1\/A-H to H-H",
+  "influencedBy": [
+    {
+      "id": "303161",
+      "type": "Category",
+      "title": "Abstract Expressionist [AAT]",
+      "prefLabel": "Abstract Expressionist",
+      "scopeNote": "Refers to the movement in American painting, centered mainly in New York, that flourished in the 1940s and 1950s. Incorporating theories of Surrealism, Synthetic Cubism, and Neo-Plasticism, styles ranged from spontaneous, gestural compositions that paid attention to the qualities of the painting materials and stood as records of the painting process, to contemplative, near monochromatic works featuring large areas of color."
+    }
+  ],
   "isMadeOf": [
     {
       "id": "305229",
-      "prefLabel": "oil-modified alkyd",
+      "type": "Category",
       "title": "oil-modified alkyd [AAT]",
-      "type": "Category"
+      "prefLabel": "oil-modified alkyd"
     },
     {
       "id": "305198",
-      "prefLabel": "canvas",
-      "scopeNote": "Use for closely woven textile made in various weights, usually of flax, hemp, jute, or cotton, used especially for sails, tarpaulins, awnings, upholstery, and as a support for oil painting. Also used for a latticelike mesh made of similar material, used as a needlepoint foundation.",
+      "type": "Category",
       "title": "canvas [AAT]",
-      "type": "Category"
+      "prefLabel": "canvas",
+      "scopeNote": "Use for closely woven textile made in various weights, usually of flax, hemp, jute, or cotton, used especially for sails, tarpaulins, awnings, upholstery, and as a support for oil painting. Also used for a latticelike mesh made of similar material, used as a needlepoint foundation."
     }
   ],
   "isMadeOfSummary": "alkyd on unstretched canvas",
   "isReferredToBy": [
     {
       "id": "946",
-      "purpose": "General Collection Narrative",
-      "title": "McCahon's Northland Panels",
-      "type": "Topic"
+      "type": "Topic",
+      "title": "McCahon\u0092s Northland Panels",
+      "purpose": [
+        "General Collection Narrative"
+      ]
     },
     {
       "id": "947",
-      "purpose": "General Collection Narrative",
+      "type": "Topic",
       "title": "Biography of Colin McCahon",
-      "type": "Topic"
+      "purpose": [
+        "General Collection Narrative"
+      ]
     },
     {
       "id": "2923",
-      "purpose": "General Collection Narrative",
+      "type": "Topic",
       "title": "Tales from Te Papa Episode 64: Painter's Nightmare",
-      "type": "Topic"
+      "purpose": [
+        "General Collection Narrative"
+      ]
     },
     {
       "id": "3800",
-      "purpose": "Publication",
+      "type": "Publication",
       "title": "Art at Te Papa",
-      "type": "Publication"
+      "publicationDate": [
+        "2011"
+      ],
+      "purpose": [
+        "Publication"
+      ]
     },
     {
       "id": "38",
-      "title": "Toi Te Papa exhibition",
-      "type": "Topic"
+      "type": "Topic",
+      "title": "Toi Te Papa exhibition"
     }
   ],
-  "isTypeOf": {
-    "id": "306281",
-    "prefLabel": "paintings",
-    "scopeNote": "Use for unique works in which images are formed primarily by the direct application of pigments suspended in oil, water, egg yolk, molten wax, or other liquid, arranged in masses of color, onto a generally two-dimensional surface.",
-    "title": "paintings [AAT]",
-    "type": "Category"
-  },
-  "observedDimension": {
-    "extentType": "Overall",
-    "height": 5638,
-    "unitText": "mm",
-    "width": 1779
-  },
-  "production": {
-    "contributor": {
-      "id": "1502",
-      "name": "Colin McCahon",
-      "title": "Colin McCahon",
-      "type": "Person"
-    },
-    "created": "1958-1958",
-    "role": "artist",
-    "spatial": {
-      "id": "2792610",
-      "prefLabel": "Auckland",
-      "scopeNote": "Largest city & former capital (replaced by Wellington); principal port; monuments include City Art Gallery, War Memorial Museum (houses large collection of Maori artifacts); has largest concentration Maoris in nation, & large Polynesian population.",
-      "title": "Auckland (New Zealand) [TGN]",
-      "type": "Place"
+  "isTypeOf": [
+    {
+      "id": "306281",
+      "type": "Category",
+      "title": "paintings [AAT]",
+      "prefLabel": "paintings",
+      "scopeNote": "Use for unique works in which images are formed primarily by the direct application of pigments suspended in oil, water, egg yolk, molten wax, or other liquid, arranged in masses of color, onto a generally two-dimensional surface."
     }
-  },
-  "productionUsedTechnique": {
-    "id": "322968",
-    "prefLabel": "painting",
-    "scopeNote": "The art and practice of applying pigments suspended in water, oil, egg yolk, molten wax, or other liquid to a surface to create an expressive or communicative image. For the application of paint primarily to protect a surface or add a general color, use \"painting (coating).\"",
-    "title": "painting [AAT]",
-    "type": "Category"
-  },
+  ],
+  "observedDimension": [
+    {
+      "extentType": "Overall",
+      "height": 5638,
+      "unitText": "mm",
+      "width": 1779
+    }
+  ],
+  "production": [
+    {
+      "contributor": {
+        "id": "1502",
+        "type": "Person",
+        "title": "Colin McCahon",
+        "birthDate": "1 August 1919",
+        "deathDate": "27 May 1987",
+        "name": "Colin McCahon",
+        "nationality": [
+          "New Zealander"
+        ]
+      },
+      "created": "1958-1958",
+      "role": "artist",
+      "spatial": {
+        "id": "2792610",
+        "type": "Place",
+        "title": "Auckland (New Zealand) [TGN]",
+        "nation": [
+          "New Zealand"
+        ],
+        "prefLabel": "Auckland",
+        "scopeNote": "Largest city & former capital (replaced by Wellington); principal port; monuments include City Art Gallery, War Memorial Museum (houses large collection of Maori artifacts); has largest concentration Maoris in nation, & large Polynesian population."
+      }
+    }
+  ],
+  "productionUsedTechnique": [
+    {
+      "id": "322968",
+      "type": "Category",
+      "title": "painting [AAT]",
+      "prefLabel": "painting",
+      "scopeNote": "The art and practice of applying pigments suspended in water, oil, egg yolk, molten wax, or other liquid to a surface to create an expressive or communicative image. For the application of paint primarily to protect a surface or add a general color, use \"painting (coating).\""
+    }
+  ],
   "section": "Art",
   "_meta": {
     "created": "1996-06-27T07:58:19.000+0000",
@@ -309,23 +358,34 @@ The area name appears in the `section` field of each specimen record.
   "basisOfRecord": "PreservedSpecimen",
   "collectionEvent": {
     "id": "238051",
-    "title": "Pekapeka Beach, Manawatu",
     "type": "FieldCollection",
+    "title": "Pekapeka Beach, Manawatu",
     "country": "New Zealand",
     "date": "16 Jul 2011"
   },
-  "identification": {
-    "id": "10352",
-    "title": "Fairy Prion, Pachyptila turtur",
-    "type": "Taxon"
-  },
+  "identification": [
+    {
+      "id": "10352",
+      "type": "Taxon",
+      "title": "Fairy Prion, Pachyptila turtur",
+      "species": "turtur",
+      "taxonRank": "Species"
+    }
+  ],
   "identifier": "OR.029446",
-  "isReferredToBy": {
-    "id": "3817",
-    "purpose": "Publication",
-    "title": "The great prion wreck of 2011",
-    "type": "Publication"
-  },
+  "isReferredToBy": [
+    {
+      "id": "3817",
+      "type": "Publication",
+      "title": "The great prion wreck of 2011",
+      "publicationDate": [
+        " Aug 2012"
+      ],
+      "purpose": [
+        "Publication"
+      ]
+    }
+  ],
   "section": "Birds",
   "_meta": {
     "created": "2012-02-06T23:20:36.000+0000",
