@@ -15,6 +15,8 @@ The catalogue contains rich metadata (descriptions) about each item, for example
 
 # Basic API usage
 
+(Note that this API is a prototype only available internally to Te Papa staff.)
+
 You can use the API directly in your application or web browser without authentication:
 
 http://collections-api.boh.tepapa.govt.nz/search/?q=kiwi
@@ -24,8 +26,6 @@ so you can view the API response directly in your browser, for example JSONView 
 [Chrome](https://chrome.google.com/webstore/detail/jsonview/chklaanhfefbnpoihckbnefhakgolnmc?hl=en) |
 [Firefox](https://addons.mozilla.org/en-US/firefox/addon/jsonview/) |
 [Safari](https://extensions.apple.com/details/?id=com.acrogenesis.jsonview-56Q494QF3L).
-
-(Note that this API is a prototype only available internally to Te Papa staff.)
 
 ## Requests
 
@@ -81,7 +81,7 @@ may also contain some extra fields, but to see the full nested objects
 you will need to request each of them from the API separately.
 
 Collection resources
-* [`PhysicalObject`](Collections-API-Object-Model#object) - collection object
+* [`Object`](Collections-API-Object-Model#object) - collection object
 * [`Specimen`](Collections-API-Object-Model#specimen) - collection specimen
 * [`Topic`](Collections-API-Object-Model#topic) - Te Papa document describing a topic
 * [`Image`](Collections-API-Object-Model#image)
@@ -150,12 +150,12 @@ or use the `/search` endpoint for a wide search.
 ## Prototype search limitations
 
 * Field search is not possible against nested fields, for example
-[`section:Art`](http://collections-api.boh.tepapa.govt.nz/search/?q=section:Art)
+[`collection:Art`](http://collections-api.boh.tepapa.govt.nz/search/?q=collection:Art)
 is possible, but not `production:mccahon` or `production.contributor.title:mccahon`
 (however all nested text is searchable in general searches)
 * Some fields require the exact case,  for example
-[`section:Art`](http://collections-api.boh.tepapa.govt.nz/search/?q=section:Art)
-is fine, but not `section:art`.
+[`collection:Art`](http://collections-api.boh.tepapa.govt.nz/search/?q=collection:Art)
+is fine, but not `collection:art`.
 
 ## Basic query syntax
 
@@ -167,10 +167,11 @@ Any word | `q=batch crib`
 All words | `q=batch AND crib`
 Wildcards | `q=aptery*`
 Range | `q=id:[400 TO 500]`
+ | `q=_meta.created:>2016-03`
 Field search | `q=title:crib`
  | `q=prefLabel:"new plymouth"`
  | `q=title:(john AND smith)`
-Limit by field search | `q=kiwi AND section:"Taonga Maori"`
+Limit by field search | `q=kiwi AND collection:TaongaMaori`
 
 For the full syntax see the
 [Elastic query string syntax guide](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html#query-string-syntax).
