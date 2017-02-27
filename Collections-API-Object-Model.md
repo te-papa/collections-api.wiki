@@ -37,32 +37,32 @@ The area name appears in the `section` field of each collection
 record.
 
 These area names can be used to limit the scope of search queries,
-for example `?q=auckland AND section:"Pacific Cultures"`
+for example `?q=auckland AND collection:PacificCultures`
 
 Object collection areas
-* Archives - Collected
-* Archives - Museum
+* CollectedArchives
+* MuseumArchives
 * Art
 * History
-* Pacific Cultures
+* PacificCultures
 * Philatelic
 * Photography
-* Taonga Maori
-* Rare Books
+* TaongaMaori
+* RareBooks
 
 Specimen collection areas
 * Archaeozoology
 * Birds
 * Fish
-* Fossil Vertebrates
+* FossilVertebrates
 * Geology
 * Crustacea
 * Molluscs
-* Marine Invertebrates
-* Marine Mammals
-* Land Mammals
+* MarineInvertebrates
+* MarineMammals
+* LandMammals
 * Plants
-* Reptiles and Amphibians
+* ReptilesandAmphibians
 * Insects
 
 
@@ -73,9 +73,9 @@ All resource, entity, and concept records contain the following fields.
 Field   | Type   | Description | Example | LD IRI
 ---   | ---    | --- | --- | ---
 id    | int    | Persistent internal ID (unique within each endpoint)| `12345` | -
-type  | string | The object type | `PhysicalObject` | rdfs:type
+type  | string | The object type | `Specimen` | rdfs:type
 title | string | The object label (may be repeated in other fields) | `Wellington waterfront` | dc:title
-\_meta | object | Metadata about the record itself | `{created: "1994"}` | -
+\_meta | object | Metadata about the record itself | `{created: "1994-02-16T06:51:26Z"}` | -
 
 Search results contain the following fields.
 
@@ -98,43 +98,44 @@ data.
 Linked Data uses [IRIs](https://en.wikipedia.org/wiki/Internationalized_Resource_Identifier)
 (URIs) to uniquely identify fields and values.
 The IRI namespaces that the API uses are:
-* tp - Te Papa
-* rdfs - RDF Schema
-* owl - Web Ontology Language
-* dc - Dublin Core
-* foaf - Friend of a Friend
-* skos - Simple Knowledge Organization System
-* xsd - XML Schema
-* schema - Schema.org
-* vcard - vCard (electronic business card)
-* geo - Basic Geo Vocabulary
-* dwc - Darwin Core
-* crm - CIDOC Conceptual Reference Model
-* edm - Europeana Data Model
-* aat - Art and Architecture Thesaurus (Getty)
-* tgn - Thesaurus of Geographic Names (Getty)
-* tgm - Thesaurus for Graphic Materials (Library of Congress)
-* cc - Creative Commons
+* [tp](http://collections.tepapa.govt.nz/) - Te Papa
+* [rdfs](http://www.w3.org/2000/01/rdf-schema#) - RDF Schema
+* [owl](http://www.w3.org/2002/07/owl#) - Web Ontology Language
+* [dc](http://purl.org/dc/terms/) - Dublin Core
+* [foaf](http://xmlns.com/foaf/0.1/) - Friend of a Friend
+* [skos](http://www.w3.org/2004/02/skos/core#) - Simple Knowledge Organization System
+* [xsd](http://www.w3.org/2001/XMLSchema#) - XML Schema
+* [schema](http://schema.org/) - Schema.org
+* [vcard](http://www.w3.org/2006/vcard/ns#) - vCard (electronic business card)
+* [geo](http://www.w3.org/2003/01/geo/wgs84_pos#) - Basic Geo Vocabulary
+* [dwc](http://rs.tdwg.org/dwc/iri/) - Darwin Core
+* [crm](http://www.cidoc-crm.org/cidoc-crm/) - CIDOC Conceptual Reference Model
+* [edm](http://www.europeana.eu/schemas/edm/) - Europeana Data Model
+* [aat](http://vocab.getty.edu/aat/) - Art and Architecture Thesaurus (Getty)
+* [tgn](http://vocab.getty.edu/tgn/) - Thesaurus of Geographic Names (Getty)
+* [tgm](http://id.loc.gov/vocabulary/graphicMaterials/) - Thesaurus for Graphic Materials (Library of Congress)
+* [cc](https://creativecommons.org/ns#) - Creative Commons
 
 <a name="object"></a>
 ## Collection object
 
 Endpoint: `/object`
-Type value: `PhysicalObject`
+Type value: `Object`
 Type IRI: `crm:E19_Physical_Object`
 
 An artefact of cultural value to Aotearoa New Zealand that was selected and
 added to Te Papa's collections. May be physical, digital, or biological.
 
 Each collection object is in 1 of 9 [collection areas](#collectionarea).
-The area name appears in the `section` field of each collection
+The area name appears in the `collection` field of each collection
 record.
 
 ```json
 {
   "id": "38664",
-  "type": "PhysicalObject",
+  "type": "Object",
   "title": "Northland panels",
+  "identifier": "1978-0009-1\/A-H to H-H",
   "depicts": [
     {
       "id": "425849",
@@ -205,7 +206,6 @@ record.
       "width": "6890"
     }
   ],
-  "identifier": "1978-0009-1\/A-H to H-H",
   "influencedBy": [
     {
       "id": "303161",
@@ -284,10 +284,13 @@ record.
   ],
   "observedDimension": [
     {
+      "type": "Measurement",
+      "title": "Overall: 5638mm (width), 1779mm (height)",
+      "note": "Transcribed from the original NAG catalogue card",
       "extentType": "Overall",
-      "height": 5638,
+      "height": 1779,
       "unitText": "mm",
-      "width": 1779
+      "width": 5638
     }
   ],
   "production": [
@@ -326,7 +329,8 @@ record.
       "scopeNote": "The art and practice of applying pigments suspended in water, oil, egg yolk, molten wax, or other liquid to a surface to create an expressive or communicative image. For the application of paint primarily to protect a surface or add a general color, use \"painting (coating).\""
     }
   ],
-  "section": "Art",
+  "collection": "Art",
+  "collectionLabel": "Art",
   "_meta": {
     "created": "1996-06-27T07:58:19.000+0000",
     "modified": "2015-09-07T04:47:39.000+0000"
@@ -348,32 +352,67 @@ Note that there may be a very large number of specimens for the same species.
 This makes it possible to study the species' distribution across the country over time.
 
 Each specimen is in 1 of 11 [collection areas](#collectionarea).
-The area name appears in the `section` field of each specimen record.
+The area name appears in the `collection` field of each specimen record.
 
 ```json
 {
   "id": "1264558",
   "type": "Specimen",
   "title": "Fairy Prion, Pachyptila turtur",
+  "identifier": "OR.029446",
   "basisOfRecord": "PreservedSpecimen",
-  "collectionEvent": {
-    "id": "238051",
-    "type": "FieldCollection",
-    "title": "Pekapeka Beach, Manawatu",
-    "country": "New Zealand",
-    "date": "16 Jul 2011"
+  "evidenceFor": {
+    "atEvent": {
+      "id": "238051",
+      "type": "FieldCollection",
+      "title": "I Debski; 16 Jul 2011; Pekapeka Beach, Manawatu",
+      "atLocation": {
+        "country": "New Zealand",
+        "locality": "Pekapeka Beach, Manawatu",
+        "title": "Pekapeka Beach, Manawatu",
+        "type": "Location"
+      },
+      "eventDate": "2011-07-16",
+      "verbatimEventDate": "16 Jul 2011"
+    },
+    "title": "Fairy Prion, Pachyptila turtur at: Pekapeka Beach, Manawatu, 16 Jul 2011",
+    "type": "Occurrence"
   },
-  "identification": [
-    {
+  "identification": {
+    "type": "Identification",
+    "title": "Fairy Prion, Pachyptila turtur, 18 Aug 2011",
+    "dateIdentified": "2011-08-18",
+    "identifiedBy": {
+      "id": "5058",
+      "title": "Alan Tennyson",
+      "type": "Person"
+    },
+    "qualifiedName": "Pachyptila turtur",
+    "toTaxon": {
       "id": "10352",
       "type": "Taxon",
       "title": "Fairy Prion, Pachyptila turtur",
+      "higherClassification": "Animalia | Chordata | Aves | Procellariiformes | Procellariidae | Pachyptila | turtur",
+      "rank": "Species",
+      "scientificName": "Pachyptila turtur",
       "species": "turtur",
-      "taxonRank": "Species"
+      "vernacularName": [
+      {
+        "title": "Fairy Prion",
+        "type": "VernacularName"
+      },
+      {
+        "title": "Titi Wainui",
+        "type": "VernacularName"
+      },
+      {
+        "title": "Petrel",
+        "type": "VernacularName"
+      }
+      ]
     }
-  ],
-  "identifier": "OR.029446",
-  "isReferredToBy": [
+  },
+  "isReferencedBy": [
     {
       "id": "3817",
       "type": "Publication",
@@ -386,7 +425,7 @@ The area name appears in the `section` field of each specimen record.
       ]
     }
   ],
-  "section": "Birds",
+  "collection": "Birds",
   "_meta": {
     "created": "2012-02-06T23:20:36.000+0000",
     "modified": "2015-10-12T03:23:48.000+0000"
@@ -495,7 +534,7 @@ parties, periodStyle, place, and subject.
   "relatedObjects": [
     {
       "id": "38664",
-      "section": "Art",
+      "collection": "Art",
       "title": "Northland panels",
       "type": "PhysicalObject"
     }
@@ -834,12 +873,12 @@ Te Papa collections.
   "relatedObjects": [
     {
       "id": "498619",
-      "section": "Birds",
+      "collection": "Birds",
       "type": "Specimen"
     },
     {
       "id": "1264558",
-      "section": "Birds",
+      "collection": "Birds",
       "type": "Specimen"
     }
   ],
