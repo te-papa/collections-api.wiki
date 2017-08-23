@@ -5,7 +5,7 @@
 
 **API Reference**
 
-* [Resource endpoints](http://collections-api.boh.tepapa.govt.nz/)
+* [Resource endpoints](https://data.tepapa.govt.nz/docs/)
 * [[Object model|Collections-API-Object-Model]]
 
 ***
