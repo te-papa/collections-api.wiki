@@ -1,8 +1,8 @@
 # Te Papa collections
 
-The Collections API gives your system access to over 650,000 items in the
+The Collections API gives your system access to over 800,000 items in the
 [Museum of New Zealand Te Papa Tongarewa catalogue](http://collections.tepapa.govt.nz/).
-Over 140,000 have images attached.
+Over 130,000 items have images attached (a total of over 180,000 images - including over 60,000 images which may be freely downloaded).
 
 Te Papa collects items that have [iconic value to Aotearoa New Zealand](https://www.tepapa.govt.nz/about/collections):
 * Arts
@@ -19,7 +19,7 @@ The catalogue contains rich metadata (descriptions) about each item, for example
 
 You can use the API directly in your application or web browser without authentication:
 
-http://collections-api.boh.tepapa.govt.nz/search/?q=kiwi
+https://data.tepapa.govt.nz/collection/search/?q=kiwi
 
 If your browser asks you to save a file, you may need to install an extension 
 so you can view the API response directly in your browser, for example JSONView for 
@@ -39,21 +39,23 @@ The following REST verbs are used:
 ### API endpoints
 
 Collection resources
-* [`/object`](http://collections-api.boh.tepapa.govt.nz/object) - the catalogue (cultural heritage items and biodiversity specimens)
-* [`/topic`](http://collections-api.boh.tepapa.govt.nz/topic) - Te Papa documents describing a topic
-* [`/media`](http://collections-api.boh.tepapa.govt.nz/media) - images of collection items
+* [`/object`](https://data.tepapa.govt.nz/collection/object) - the catalogue (cultural heritage items and biodiversity specimens)
+* [`/topic`](https://data.tepapa.govt.nz/collection/topic) - Te Papa documents describing a topic
+* [`/media`](https://data.tepapa.govt.nz/collection/media) - images of collection items
 
 Related entity resources
-* [`/agent`](http://collections-api.boh.tepapa.govt.nz/agent) - people and organisations associated with collection items
-* [`/place`](http://collections-api.boh.tepapa.govt.nz/place) - locations associated with collection items
-* [`/document`](http://collections-api.boh.tepapa.govt.nz/document) - publications associated with collection items
+* [`/agent`](https://data.tepapa.govt.nz/collection/agent) - people and organisations associated with collection items
+* [`/place`](https://data.tepapa.govt.nz/collection/place) - locations associated with collection items
+* [`/document`](https://data.tepapa.govt.nz/collection/document) - publications associated with collection items
+* [`/fieldcollection`](https://data.tepapa.govt.nz/collection/fieldcollection) - the event when a specimen was collected out in the field
 
 Related concept resources
-* [`/taxon`](http://collections-api.boh.tepapa.govt.nz/taxon) - a Linnaean biological classification used for specimens in the Te Papa collections
-* [`/category`](http://collections-api.boh.tepapa.govt.nz/category) - an abstract topic or subject that an item is about
+* [`/taxon`](https://data.tepapa.govt.nz/collection/taxon) - a Linnaean biological classification used for specimens in the Te Papa collections
+* [`/category`](https://data.tepapa.govt.nz/collection/category) - an abstract topic or subject that an item is about
 
 Search
-* [`/search`](http://collections-api.boh.tepapa.govt.nz/search) - search across all the above resources (each resource can also be searched directly)
+* [`/search`](https://data.tepapa.govt.nz/collection/search) - search across all the above resources (each resource can also be searched directly)
+* [`/scroll`](https://data.tepapa.govt.nz/collection/scroll) - a special search for retrieving large sets of records
 
 ## Responses
 
@@ -91,7 +93,7 @@ Related entities
 * [`Organisation`](Collections-API-Object-Model#organisation)
 * [`Place`](Collections-API-Object-Model#place)
 * [`Publication`](Collections-API-Object-Model#publication) - external publication
-
+* [`FieldCollection`](Collections-API-Object-Model#fieldcollection)
 
 Related concepts
 * [`Taxon`](Collections-API-Object-Model#taxon) - Linnaean biological classification
@@ -118,8 +120,8 @@ Specify your query terms in the `q` query string parameter.
 You can run a search against a single API endpoint
 or use the `/search` endpoint for a wide search.
 
-* [`/taxon/?q=kiwi`](http://collections-api.boh.tepapa.govt.nz/taxon/?q=kiwi)
-* [`/search/?q=kiwi`](http://collections-api.boh.tepapa.govt.nz/search/?q=kiwi)
+* [`/taxon/?q=kiwi`](https://data.tepapa.govt.nz/collection/taxon/?q=kiwi)
+* [`/search/?q=kiwi`](https://data.tepapa.govt.nz/collection/search/?q=kiwi)
 
 ```json
 {
@@ -150,28 +152,28 @@ or use the `/search` endpoint for a wide search.
 ## Prototype search limitations
 
 * Field search is not possible against nested fields, for example
-[`collection:Art`](http://collections-api.boh.tepapa.govt.nz/search/?q=collection:Art)
+[`collection:Art`](https://data.tepapa.govt.nz/collection/search/?q=collection:Art)
 is possible, but not `production:mccahon` or `production.contributor.title:mccahon`
 (however all nested text is searchable in general searches)
 * Some fields require the exact case,  for example
-[`collection:Art`](http://collections-api.boh.tepapa.govt.nz/search/?q=collection:Art)
+[`collection:Art`](https://data.tepapa.govt.nz/collection/search/?q=collection:Art)
 is fine, but not `collection:art`.
 
 ## Basic query syntax
 
-Query type | Example
---- | ---
-Keyword | `q=kiwi`
-Phrase | `q="new plymouth"`
-Any word | `q=batch crib`
-All words | `q=batch AND crib`
-Wildcards | `q=aptery*`
-Range | `q=id:[400 TO 500]`
- | `q=_meta.created:>2016-03`
-Field search | `q=title:crib`
- | `q=prefLabel:"new plymouth"`
- | `q=title:(john AND smith)`
-Limit by field search | `q=kiwi AND collection:TaongaMaori`
+| Query type | Example
+| --- | ---
+| Keyword | `q=kiwi`
+| Phrase | `q="new plymouth"`
+| Any word | `q=batch crib`
+| All words | `q=batch AND crib`
+| Wildcards | `q=aptery*`
+| Range | `q=id:[400 TO 500]`
+|  | `q=_meta.created:>2016-03`
+| Field search | `q=title:crib`
+|  | `q=prefLabel:"new plymouth"`
+|  | `q=title:(john AND smith)`
+| Limit by field search | `q=kiwi AND collection:TaongaMaori`
 
 For the full syntax see the
 [Elastic query string syntax guide](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html#query-string-syntax).
@@ -182,8 +184,8 @@ You can retrieve large results in chunks by making multiple requests to retrieve
 each 'page'. Use the `from` and `size` query string parameters
 (or their aliases `offset` and `limit`).
 
-* [`/search/?q=kiwi&from=0&size=10`](http://collections-api.boh.tepapa.govt.nz/search/?q=kiwi&from=0&size=10) - page 1
-* [`/search/?q=kiwi&from=10&size=10`](http://collections-api.boh.tepapa.govt.nz/search/?q=kiwi&from=10&size=10) - page 2
+* [`/search/?q=kiwi&from=0&size=10`](https://data.tepapa.govt.nz/collection/search/?q=kiwi&from=0&size=10) - page 1
+* [`/search/?q=kiwi&from=10&size=10`](https://data.tepapa.govt.nz/collection/search/?q=kiwi&from=10&size=10) - page 2
 
 Note that `from` starts from `0`. The default page size is 100 and the maximum is 10,000.
 
