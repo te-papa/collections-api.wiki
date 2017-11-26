@@ -656,7 +656,8 @@ GET https://data.tepapa.govt.nz/collection/object/1264558
         "modified": "2015-10-12T03:23:48Z",
         "qualityScore": 4.214286
     }
-}```
+}
+```
 
 <a name="topic"></a>
 ## Topic
@@ -1203,7 +1204,7 @@ Type IRI: `tp:Collaboration`
 
 An informal group of people associated with Te Papa collection resources,
 for example: artistic partnerships, field trips with multiple scientists
-collecting specimens together, and music groups.
+collecting specimens together, music groups, etc.
 
 
 ```json
