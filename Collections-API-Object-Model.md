@@ -68,21 +68,24 @@ Specimen collection areas
 
 ### Common fields
 
-All resource, entity, and concept records contain the following fields (except for some embedded records may not have a title or \_meta field).
+All resource, entity, and concept records contain the following fields (except for some embedded records may not have an id or \_meta field).
 
 Field   | Type   | Description | Example | LD IRI
 ---   | ---    | --- | --- | ---
-id    | int    | Persistent internal ID (unique within each endpoint)| `12345` | -
 type  | string | The object type | `Specimen` | rdfs:type
 title | string | The object label (may be repeated in other fields) | `Wellington waterfront` | dc:title
 \_meta | object | Metadata about the record itself | `{created: "1994-02-16T06:51:26Z"}` | -
+id    | int    | Persistent internal ID (unique within each endpoint)| `12345` | -
+pid    | string | Persistent namespaced identifier (in development) | `tepapa:collection/object/12345` | -
+iri    | string | Persistent IRI (in development) | `http://tepapa.govt.nz/collection/object/12345` | -
+href   | string | API IRI for this record | `https://data.tepapa.govt.nz/collection/object/12345` | -
 
 Search results contain the following fields.
 
 Field   | Type   | Description | Example
 ---   | ---    | --- | ---
-results | array of object | The set of objects found | `[ {...}, {...} ]`
-\_metadata | object | Metadata about the resultset itself | `{resultset: {count:52556, from:0, size:100} }`
+results | array of object | The set of objects found | `{results: [ {...}, {...} ] }`
+\_metadata | object | Metadata about the resultset itself | `{results: [...], _metadata:{ resultset:{count:52556, from:0, size:100} } }`
 \_api.score | float | Each result item's score | `{results: [ {..., _api:{score:18.3445} } ] }`
 
 <a name="linkeddata"></a>
@@ -99,27 +102,27 @@ data.
 Linked Data uses [IRIs](https://en.wikipedia.org/wiki/Internationalized_Resource_Identifier)
 (URIs) to uniquely identify fields and values.
 The IRI namespaces that the API uses are:
-* [tp](http://collections.tepapa.govt.nz/term/) - Te Papa
-* [rdfs](http://www.w3.org/2000/01/rdf-schema#) - RDF Schema
-* [owl](http://www.w3.org/2002/07/owl#) - Web Ontology Language
-* [dc](http://purl.org/dc/terms/) - Dublin Core
-* [dcmitype](http://purl.org/dc/dcmitype/) - Dublin Core Type
-* [foaf](http://xmlns.com/foaf/0.1/) - Friend of a Friend
-* [skos](http://www.w3.org/2004/02/skos/core#) - Simple Knowledge Organization System
-* [xsd](http://www.w3.org/2001/XMLSchema#) - XML Schema
-* [schema](http://schema.org/) - Schema.org
-* [vcard](http://www.w3.org/2006/vcard/ns#) - vCard (electronic business card)
-* [geo](http://www.w3.org/2003/01/geo/wgs84_pos#) - Basic Geo Vocabulary
-* [dwc](http://rs.tdwg.org/dwc/iri/) - Darwin Core
-* [dsw](http://purl.org/dsw/) - Darwin Semantic Web
-* [crm](http://www.cidoc-crm.org/cidoc-crm/) - CIDOC Conceptual Reference Model
-* [edm](http://www.europeana.eu/schemas/edm/) - Europeana Data Model
-* [ore](http://www.openarchives.org/ore/terms/) - Open Archives Initiative Object Reuse and Exchange
-* [getty](http://vocab.getty.edu/ontology#) - Getty Vocabulary Program ontology
-* [aat](http://vocab.getty.edu/aat/) - Art and Architecture Thesaurus (Getty)
-* [tgn](http://vocab.getty.edu/tgn/) - Thesaurus of Geographic Names (Getty)
-* [tgm](http://id.loc.gov/vocabulary/graphicMaterials/) - Thesaurus for Graphic Materials (Library of Congress)
-* [cc](https://creativecommons.org/ns#) - Creative Commons
+* tp - Te Papa - http://collections.tepapa.govt.nz/term/
+* rdfs - [RDF Schema](https://www.w3.org/TR/rdf-schema/) - http://www.w3.org/2000/01/rdf-schema#
+* owl - [Web Ontology Language](https://www.w3.org/OWL/) - http://www.w3.org/2002/07/owl#
+* dc - [Dublin Core](http://dublincore.org/documents/dcmi-terms/) - http://purl.org/dc/terms/
+* dcmitype - [Dublin Core Type](http://dublincore.org/documents/dcmi-terms/#section-7) - http://purl.org/dc/dcmitype/
+* foaf - [Friend of a Friend](http://xmlns.com/foaf/spec/) - http://xmlns.com/foaf/0.1/
+* skos - [Simple Knowledge Organization System](https://www.w3.org/TR/skos-primer/) - http://www.w3.org/2004/02/skos/core#
+* xsd - [XML Schema](https://www.w3.org/TR/xmlschema-0/) - http://www.w3.org/2001/XMLSchema#
+* schema - [schema.org](http://schema.org/) - http://schema.org/
+* vcard - [vCard (electronic business card)](https://www.w3.org/TR/vcard-rdf/) - http://www.w3.org/2006/vcard/ns#
+* geo - [Basic Geo Vocabulary](https://www.w3.org/2003/01/geo/) - http://www.w3.org/2003/01/geo/wgs84_pos#
+* dwc - [Darwin Core](http://rs.tdwg.org/dwc/) - http://rs.tdwg.org/dwc/iri/
+* dsw - [Darwin Semantic Web](https://github.com/darwin-sw/dsw) - http://purl.org/dsw/
+* crm - [CIDOC Conceptual Reference Model](http://www.cidoc-crm.org/) - http://www.cidoc-crm.org/cidoc-crm/
+* edm - [Europeana Data Model](https://pro.europeana.eu/resources/standardization-tools/edm-documentation) - http://www.europeana.eu/schemas/edm/
+* ore - [Open Archives Initiative Object Reuse and Exchange](https://www.openarchives.org/ore/) - http://www.openarchives.org/ore/terms/
+* getty - [Getty Vocabulary Program ontology](http://vocab.getty.edu/ontology) - http://vocab.getty.edu/ontology#
+* aat - [Art and Architecture Thesaurus (Getty)](http://vocab.getty.edu/aat/) - http://vocab.getty.edu/aat/
+* tgn - [Thesaurus of Geographic Names (Getty)](http://www.getty.edu/research/tools/vocabularies/tgn/) - http://vocab.getty.edu/tgn/
+* tgm - [Thesaurus for Graphic Materials (Library of Congress)](http://id.loc.gov/vocabulary/graphicMaterials.html) - http://id.loc.gov/vocabulary/graphicMaterials/
+* cc - [Creative Commons](https://creativecommons.org/ns) - https://creativecommons.org/ns#
 
 <a name="object"></a>
 ## Collection object
