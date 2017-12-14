@@ -13,6 +13,10 @@ Te Papa collects items that have [iconic value to Aotearoa New Zealand](https://
 
 The catalogue contains rich metadata (descriptions) about each item, for example what a painting depicts or where a specimen was collected from.
 
+To find out more about the data coverage, image availability, copyright, etc.
+see [About Collections Online](https://www.tepapa.govt.nz/discover-collections/collections-online/about-collections-online)
+(the Collections Online catalogue is built using this Collections API).
+
 # Basic API usage
 
 (Note that this API is a prototype only available internally to Te Papa staff.)
@@ -21,11 +25,13 @@ You can use the API directly in your application or web browser without authenti
 
 https://data.tepapa.govt.nz/collection/search/?q=kiwi
 
-If your browser asks you to save a file, you may need to install an extension 
-so you can view the API response directly in your browser, for example JSONView for 
+(If your browser asks you to save a file, you may need to install an extension
+so you can view the API response directly in your browser, for example JSONView for
 [Chrome](https://chrome.google.com/webstore/detail/jsonview/chklaanhfefbnpoihckbnefhakgolnmc?hl=en) |
 [Firefox](https://addons.mozilla.org/en-US/firefox/addon/jsonview/) |
-[Safari](https://extensions.apple.com/details/?id=com.acrogenesis.jsonview-56Q494QF3L).
+[Safari](https://extensions.apple.com/details/?id=com.acrogenesis.jsonview-56Q494QF3L).)
+
+Try out our [API Browser](https://data.tepapa.govt.nz/docs/apibrowser.html) to design common API request IRIs and view the data.
 
 ## Requests
 
@@ -57,6 +63,16 @@ Search
 * [`/search`](https://data.tepapa.govt.nz/collection/search) - search across all the above resources (each resource can also be searched directly)
 * [`/scroll`](https://data.tepapa.govt.nz/collection/scroll) - a special search for retrieving large sets of records
 
+### API keys
+
+If you have been given an API key, you must use it in the header of every request.
+
+```json
+GET https://data.tepapa.govt.nz/collection/search
+x-api-key: 1234567890
+Accept: application/json
+```
+
 ## Responses
 
 ### Data formats
@@ -71,26 +87,22 @@ JSON-LD
 * A special version of JSON for Linked Data, read about the
 [Collections API Linked Data](Collections-API-Object-Model#linkeddata)
 * Use HTTP request header: `Accept: application/ld+json`
-* (Note that JSON-LD is currently only available for the /object endpoint)
+* (Note that JSON-LD is currently only available for the `/object` endpoint)
 
 ### Data objects
 
-These are the main data object types. All objects contain some basic fields:
-`id` `type` `title`
-
-Nested objects (for example the `Person` who painted this `PhysicalObject`)
-may also contain some extra fields, but to see the full nested objects
-you will need to request each of them from the API separately.
+Below are the main data object types, for full details see the [Object Model](Collections-API-Object-Model).
 
 Collection resources
 * [`Object`](Collections-API-Object-Model#object) - collection object
 * [`Specimen`](Collections-API-Object-Model#specimen) - collection specimen
 * [`Topic`](Collections-API-Object-Model#topic) - Te Papa document describing a topic
-* [`Image`](Collections-API-Object-Model#image)
+* [`MediaObject`](Collections-API-Object-Model#media)
 
 Related entities
 * [`Person`](Collections-API-Object-Model#person)
 * [`Organisation`](Collections-API-Object-Model#organisation)
+* [`Collaboration`](Collections-API-Object-Model#collaboration)
 * [`Place`](Collections-API-Object-Model#place)
 * [`Publication`](Collections-API-Object-Model#publication) - external publication
 * [`FieldCollection`](Collections-API-Object-Model#fieldcollection)
@@ -99,20 +111,80 @@ Related concepts
 * [`Taxon`](Collections-API-Object-Model#taxon) - Linnaean biological classification
 * [`Category`](Collections-API-Object-Model#category)
 
-For full details on the object types see the [Object Model](Collections-API-Object-Model).
+All objects contain a `type` and `title` field, so these are a useful place to start during your prototyping. Later you might choose specific fields depending on the type.
+
+A quick way to search across both collection objects and specimens at once is to query:
+`kiwi AND additionalType:PhysicalObject`
+
+Nested objects (for example the `Person` who painted this `Object`) contain a few, selected data fields, but to see the full nested objects you will need to request each of them from the API separately.
+
+For example, the nested artist `Person` record (inside the "Northland panels" artwork `Object` record below)
+contains the name and dates to assist basic searching, and an `href` field containing the link to the full record in the API:
+
+```json
+GET https://data.tepapa.govt.nz/collection/object/38664
+
+{
+    "id": 38664,
+    "type": "Object",
+    "collection": "Art",
+    "identifier": "1978-0009-1/A-H to H-H",
+    "title": "Northland panels",
+    "production": [
+        {
+            "type": "Production",
+            "title": "Colin McCahon; artist; 1958; Auckland",
+            "contributor": {
+                "id": 1502,
+                "type": "Person",
+                "title": "Colin McCahon",
+                "verbatimBirthDate": "1 August 1919",
+                "verbatimDeathDate": "27 May 1987",
+                "pid": "tepapa:collection/agent/1502",
+                "iri": "http://tepapa.govt.nz/collection/agent/1502",
+                "href": "https://data.tepapa.govt.nz/collection/agent/1502"
+            },
+            "createdDate": "1958",
+            "role": "artist",
+        }
+    ],
+}
+```
+
+Following the `href` link retrieves the full record with all of its data fields:
+
+```json
+GET https://data.tepapa.govt.nz/collection/agent/1502
+
+{
+    "id": 1502,
+    "type": "Person",
+    "title": "Colin McCahon",
+    "birthPlace": "Timaru",
+    "verbatimBirthDate": "1 August 1919",
+    "deathPlace": "Auckland",
+    "verbatimDeathDate": "27 May 1987",
+    "ethnicity": [
+        "New Zealand European"
+    ],
+    "nationality": [
+        "New Zealander"
+    ],
+    "familyName": "McCahon",
+    "givenName": "Colin",
+    "gender": "Male",
+    "pid": "tepapa:collection/agent/1502",
+    "iri": "http://tepapa.govt.nz/collection/agent/1502",
+    "href": "https://data.tepapa.govt.nz/collection/agent/1502"
+}
+```
 
 ## Rate limiting
 
 The API is usable without authentication in small to medium applications - up to 10 requests per second.
 Contact us if you need higher performance.
 
-If you get a status code 429 it means you have sent too many requests.
-Look in the response's HTTP headers for your current rate limit and how many requests you have remaining in the current second.
-
-```
-X-RateLimit-Limit-second: 10
-X-RateLimit-Remaining-second: 9
-```
+If you get a response status code 429 it means you have sent too many requests - it resets automatically once your requests are below the rate limit again.
 
 # Searching
 
@@ -124,40 +196,39 @@ or use the `/search` endpoint for a wide search.
 * [`/search/?q=kiwi`](https://data.tepapa.govt.nz/collection/search/?q=kiwi)
 
 ```json
+GET https://data.tepapa.govt.nz/collection/search/?q=kiwi&size=1
+
 {
   "results": [
     {
       "id": "1514",
       "type": "Category",
-      "title": "kahu kiwi [MMT]",
-      "creditLine": "Matauranga Maori Thesaurus",
+      "title": "kahu kiwi",
+      "creditLine": "Matauranga Māori Thesaurus",
       "prefLabel": "kahu kiwi",
       "scopeNote": "Kiwi feather cloak",
+      "pid": "tepapa:collection/category/1514",
+      "iri": "http://tepapa.govt.nz/collection/category/1514",
+      "href": "https://data.tepapa.govt.nz/collection/category/1514",
       "_meta": {
         "created": "2011-10-31T05:08:15.000+0000",
-        "modified": "2012-05-24T04:29:49.000+0000"
+        "modified": "2012-05-24T04:29:49.000+0000",
+        "qualityScore": 1
+      },
+      "_api": {
+          "score": 18.588493
       }
     }
   ],
   "_metadata": {
     "resultset": {
-      "count": 216,
+      "count": 1999,
       "from": 0,
       "size": 1
     }
   }
 }
 ```
-
-## Prototype search limitations
-
-* Field search is not possible against nested fields, for example
-[`collection:Art`](https://data.tepapa.govt.nz/collection/search/?q=collection:Art)
-is possible, but not `production:mccahon` or `production.contributor.title:mccahon`
-(however all nested text is searchable in general searches)
-* Some fields require the exact case,  for example
-[`collection:Art`](https://data.tepapa.govt.nz/collection/search/?q=collection:Art)
-is fine, but not `collection:art`.
 
 ## Basic query syntax
 
@@ -173,14 +244,26 @@ is fine, but not `collection:art`.
 | Field search | `q=title:crib`
 |  | `q=prefLabel:"new plymouth"`
 |  | `q=title:(john AND smith)`
-| Limit by field search | `q=kiwi AND collection:TaongaMaori`
+| Limit by field search | `q=kiwi AND collection:TaongaMāori`
 
-For the full syntax see the
+For more details on searching see Collections Online's [search tips](https://collections.tepapa.govt.nz/searchtips)
+
+For the full syntax available see the
 [Elastic query string syntax guide](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html#query-string-syntax).
+
+## Prototype search limitations
+
+* Field search is not possible against nested fields, for example
+[`collection:Art`](https://data.tepapa.govt.nz/collection/search/?q=collection:Art)
+is possible, but not `production:mccahon` or `production.contributor.title:mccahon`
+(however all nested text is searchable in general searches)
+* Some fields require the exact case,  for example
+[`collection:Art`](https://data.tepapa.govt.nz/collection/search/?q=collection:Art)
+is fine, but not `collection:art`.
 
 ## Pagination
 
-You can retrieve large results in chunks by making multiple requests to retrieve
+You can retrieve large result sets in chunks by making multiple requests to retrieve
 each 'page'. Use the `from` and `size` query string parameters
 (or their aliases `offset` and `limit`).
 
@@ -196,7 +279,53 @@ this means you can page through the first 50,000 but never retrieve the 50,001st
 We have added this limit so that we can keep the API platform more stable under heavy usage.
 
 To page through large result sets use a `_scroll` endpoint instead:
-* You POST your scroll query and specify how many minutes to keep the 'scroll' alive
+* First, POST your scroll query and specify how many minutes to keep the 'scroll' alive
 (how long it will take you to consume all the results - the default is 1 minute)
-* The API response contains a 303 status code and a link to your temporary 'scroll' in the response's `Location` header
+* The API response contains a 303 status code and a link to your temporary 'scroll' in the response's `Location` header. It also contains the first page of your results.
+
+```json
+POST https://data.tepapa.govt.nz/collection/search/_scroll/?q=kiwi&duration=2
+
+Status: 303
+Location: /scroll/DnF1ZXJ5k...m83bzNuRVE=?duration=2
+{
+  "results": [
+    {
+    }
+  ],
+  "_metadata": {
+    "resultset": {
+      "count": 1999,
+      "from": 0,
+      "size": 1000
+    }
+  }
+}
+```
+
 * Make multiple GET requests against that location to gradually consume all your results (until you receive a 204 'No Content' status code).
+
+```json
+GET https://data.tepapa.govt.nz/collection/scroll/DnF1ZXJ5k...m83bzNuRVE=?duration=2
+
+Status: 303
+Location: /scroll/DnF1ZXJ5k...m83bzNuRVE?duration=2
+{
+  "results": [
+    {
+    }
+  ],
+  "_metadata": {
+    "resultset": {
+      "count": 1999,
+      "from": 1000,
+      "size": 1000
+    }
+  }
+}
+
+GET https://data.tepapa.govt.nz/collection/scroll/DnF1ZXJ5k...m83bzNuRVE=?duration=2
+
+Status: 204
+
+```
