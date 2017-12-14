@@ -111,6 +111,8 @@ Related concepts
 * [`Taxon`](Collections-API-Object-Model#taxon) - Linnaean biological classification
 * [`Category`](Collections-API-Object-Model#category)
 
+![Object model diagram](images/tepapa-collections-object-model.png)
+
 All objects contain a `type` and `title` field, so these are a useful place to start during your prototyping. Later you might choose specific fields depending on the type.
 
 A quick way to search across both collection objects and specimens at once is to query:
@@ -329,3 +331,11 @@ GET https://data.tepapa.govt.nz/collection/scroll/DnF1ZXJ5k...m83bzNuRVE=?durati
 Status: 204
 
 ```
+
+### Image credits
+
+* [Jockey jacket (replica)](https://collections.tepapa.govt.nz/object/269714), 1994, Cambridge, by NZ Racing Wear Ltd. Gift of the Wellington Racing Club, Inc., 1997. [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). Te Papa (GH006334/1)
+* [Horse, Equus caballus](https://collections.tepapa.govt.nz/object/70426), collected 5 April 1932, Menlo Park, California, United States of America. Gift of DJ Davis and HR Telford, 1932. [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). Te Papa (LM000760)
+* [NZ Racing Wear Ltd logo](http://www.nzracingwear.co.nz/), retrieved January 2016
+* [Phar Lap](https://collections.tepapa.govt.nz/object/360900), 1920s, maker unknown. Te Papa (O.009451)
+* [Timaru](https://www.flickr.com/photos/itravelnz/7343306872/), itravelnz, 1974. [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Flickr.
