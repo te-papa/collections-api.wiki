@@ -115,7 +115,7 @@ Related concepts
 * [`Category`](Collections-API-Object-Model#category)
 
 Structural types
-* [`Object`](Collections-API-Object-Model#group)
+* [`Group`](Collections-API-Object-Model#group)
 
 ![Object model diagram](images/tepapa-collections-object-model.png)
 
