@@ -59,6 +59,9 @@ Related concept resources
 * [`/taxon`](https://data.tepapa.govt.nz/collection/taxon) - a Linnaean biological classification used for specimens in the Te Papa collections
 * [`/category`](https://data.tepapa.govt.nz/collection/category) - an abstract topic or subject that an item is about
 
+Structural resources
+* [`/group`](https://data.tepapa.govt.nz/collection/group) - a set of things grouped together by Te Papa staff 
+
 Search
 * [`/search`](https://data.tepapa.govt.nz/collection/search) - search across all the above resources (each resource can also be searched directly)
 * [`/scroll`](https://data.tepapa.govt.nz/collection/scroll) - a special search for retrieving large sets of records
@@ -110,6 +113,9 @@ Related entities
 Related concepts
 * [`Taxon`](Collections-API-Object-Model#taxon) - Linnaean biological classification
 * [`Category`](Collections-API-Object-Model#category)
+
+Structural types
+* [`Object`](Collections-API-Object-Model#group)
 
 ![Object model diagram](images/tepapa-collections-object-model.png)
 
