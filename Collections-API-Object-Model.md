@@ -22,13 +22,13 @@ Related entities
 * [Collaboration](#collaboration)
 * [Place](#place)
 * [Publication](#publication) (external document)
+* [Field Collection](#fieldcollection)
 
 Related concepts
 * [Taxon](#taxon) (Linnaean biological classification)
 * [Category](#category)
 
-Other structural object types
-* [Field Collection](#fieldcollection)
+Structural types
 * [Group](#group)
 
 ![Object model diagram](images/tepapa-collections-object-model.png)
