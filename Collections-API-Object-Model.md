@@ -29,6 +29,7 @@ Related concepts
 
 Other structural object types
 * [Field Collection](#fieldcollection)
+* [Group](#group)
 
 ![Object model diagram](images/tepapa-collections-object-model.png)
 
@@ -1788,6 +1789,43 @@ GET https://data.tepapa.govt.nz/collection/fieldcollection/200030
     "_meta": {
         "created": "2009-05-22T00:57:10Z",
         "modified": "2015-05-13T01:44:59Z",
+        "qualityScore": 1
+    }
+}
+```
+
+<a name="Group"></a>
+## Group
+
+Endpoint: `/group`
+Type value: `Group`
+Type IRI: `ore:Aggregation`
+
+A set of objects, narratives, other groups, etc. grouped together by Te Papa staff for a specific purpose, such as an exhibition, digital product, etc.
+
+```json
+GET https://data.tepapa.govt.nz/collection/group/17794
+
+{
+    "id": 17794,
+    "type": "Group",
+    "title": "Highlights from Te Papa's Collections",
+    "aggregatedObjects": [
+        {
+            "id": 669374,
+            "type": "Object",
+            "title": "Big Ted",
+            "pid": "tepapa:collection/object/669374",
+            "iri": "http://tepapa.govt.nz/collection/object/669374",
+            "href": "https://data.tepapa.govt.nz/collection/object/669374"
+        }
+    ],
+    "pid": "tepapa:collection/group/17794",
+    "iri": "http://tepapa.govt.nz/collection/group/17794",
+    "href": "https://data.tepapa.govt.nz/collection/group/17794",
+    "_meta": {
+        "created": "2018-02-27T17:09:19Z",
+        "modified": "2018-02-27T17:09:19Z",
         "qualityScore": 1
     }
 }
