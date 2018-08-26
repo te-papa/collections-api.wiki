@@ -80,17 +80,19 @@ Accept: application/json
 
 ### Data formats
 
-Each API endpoint provides two data formats:
+Each API endpoint provides one data format:
 
 JSON
 * Default data format
-* Use HTTP request header: `Accept: application/json`
+* Optionally use HTTP request header: `Accept: application/json`
+
+The `/object` endpoint provides an additional data format:
 
 JSON-LD
-* A special version of JSON for Linked Data, read about the
+* A special version of JSON for Linked Data - read about the
 [Collections API Linked Data](Collections-API-Object-Model#linkeddata)
 * Use HTTP request header: `Accept: application/ld+json`
-* (Note that JSON-LD is currently only available for the `/object` endpoint)
+* (Note that JSON-LD is currently experimental)
 
 ### Data objects
 
