@@ -292,6 +292,7 @@ To page through large result sets use a `_scroll` endpoint instead:
 * First, POST your scroll query and specify how many minutes to keep the 'scroll' alive
 (how long it will take you to consume all the results - the default is 1 minute)
 * The API response contains a 303 status code and a link to your temporary 'scroll' in the response's `Location` header. It also contains the first page of your results.
+* Each scroll page contains (up to) 1,000 records. We recommend using this page size or smaller for the best performance.
 
 ```json
 POST https://data.tepapa.govt.nz/collection/search/_scroll/?q=kiwi&duration=2
