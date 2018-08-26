@@ -4,7 +4,7 @@ The Te Papa Collections API endpoints return collection resources (artefacts and
 related entities (people, places, etc.), and related concepts (subjects,
 techniques, taxon, etc.).
 
-Each API endpoint provides two data formats:
+Each API endpoint provides one or two data formats:
 * [JSON](https://en.wikipedia.org/wiki/JSON) - `application/json`
 * [JSON-LD](https://en.wikipedia.org/wiki/JSON-LD) - `application/ld+json` (see the [Linked Data](#linkeddata) section below).
 
@@ -94,17 +94,18 @@ results | array of object | The set of objects found | `{results: [ {...}, {...}
 <a name="linkeddata"></a>
 ### Linked Data, JSON-LD, and IRIs
 
-The API endpoints provide standard JSON data for Web use plus JSON-LD for
+The API endpoints provide standard JSON data for Web use. 
+The `/object` endpoint also provides JSON-LD for
 [Linked Data](https://en.wikipedia.org/wiki/Linked_data) use.
 
 The JSON-LD data that the API returns is identical to the standard JSON but
 contains an extra `@context` field file that translates the JSON into
 [Resource Description Format](https://en.wikipedia.org/wiki/Resource_Description_Framework)
-data.
+data.  Currently this JSON-LD implementation is experimental.
 
 Linked Data uses [IRIs](https://en.wikipedia.org/wiki/Internationalized_Resource_Identifier)
 (URIs) to uniquely identify fields and values.
-The IRI namespaces that the API uses are:
+The IRI namespaces that the API uses include:
 * tp - Te Papa - http://collections.tepapa.govt.nz/term/
 * rdfs - [RDF Schema](https://www.w3.org/TR/rdf-schema/) - http://www.w3.org/2000/01/rdf-schema#
 * owl - [Web Ontology Language](https://www.w3.org/OWL/) - http://www.w3.org/2002/07/owl#
