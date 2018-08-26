@@ -1370,6 +1370,7 @@ GET https://data.tepapa.govt.nz/collection/document/3817
             "href": "https://data.tepapa.govt.nz/collection/agent/5058"
         }
     ],
+    "narrativeSummary": "An estimated quarter of a million prions (Procellariidae:Pachyptila spp) died during a severe storm that affected much of New Zealand during July 2011.",
     "narrative": "<P>An estimated quarter of a million prions (Procellariidae:Pachyptila spp) died during a severe storm that affected much of New Zealand during July 2011. Starved prions of all 6 species were recovered dead, although 80% were broad-billed prions (P. vittata). Densities of dead birds on some beaches on the west coast of the North Island exceeded 1000 birds km-1.</P>\n<P>The 2011 prion wreck was by far the largest seabird mortality event ever recorded in New Zealand. The largest previous prion wreck recorded was about 15,000 birds in 2002. The largest previous wreck of broad-billed prions was 1385 birds in 1961. </P>\n<P>Download the poster for more information</P>",
     "isAbout": [
         {
@@ -1460,6 +1461,34 @@ GET https://data.tepapa.govt.nz/collection/document/3817
     ],
     "hasRepresentation": [
         {
+            "id": 287209,
+            "type": "TextDigitalDocument",
+            "additionalType": [
+                "Text"
+            ],
+            "identifier": "MA_DOC.001381",
+            "title": "The great prion wreck of 2011",
+            "contentUrl": "https://media.tepapa.govt.nz/collection/287209/full",
+            "width": 2384,
+            "height": 3370,
+            "contentSize": 625742,
+            "facetMediaType": [
+                "Text"
+            ],
+            "facetPermissionType": [
+                "Downloadable"
+            ],
+            "fileFormat": "application/pdf",
+            "rights": {
+                "type": "Right",
+                "title": "Copyright Te Papa",
+                "allowsDownload": true
+            },
+            "pid": "tepapa:collection/media/287209",
+            "iri": "http://tepapa.govt.nz/collection/media/287209",
+            "href": "https://data.tepapa.govt.nz/collection/media/287209"
+        },
+        {
             "id": 287669,
             "type": "ImageObject",
             "additionalType": [
@@ -1513,7 +1542,7 @@ GET https://data.tepapa.govt.nz/collection/document/3817
     "href": "https://data.tepapa.govt.nz/collection/document/3817",
     "_meta": {
         "created": "2012-08-23T01:40:36Z",
-        "modified": "2017-09-25T00:49:19Z",
+        "modified": "2018-03-01T02:02:35Z",
         "qualityScore": 5.845484
     }
 }
