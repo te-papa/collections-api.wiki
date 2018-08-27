@@ -1834,28 +1834,34 @@ Type IRI: `ore:Aggregation`
 A set of objects, narratives, other groups, etc. grouped together by Te Papa staff for a specific purpose, such as an exhibition, digital product, etc.
 
 ```json
-GET https://data.tepapa.govt.nz/collection/group/17794
+GET https://data.tepapa.govt.nz/collection/group/17216
 
 {
-    "id": 17794,
+    "id": 17216,
     "type": "Group",
-    "title": "Highlights from Te Papa's Collections",
+    "title": "Art wall historical photo place",
     "aggregatedObjects": [
         {
-            "id": 669374,
-            "type": "Object",
-            "title": "Big Ted",
-            "pid": "tepapa:collection/object/669374",
-            "iri": "http://tepapa.govt.nz/collection/object/669374",
-            "href": "https://data.tepapa.govt.nz/collection/object/669374"
+            "id": 538237,
+            "type": "Specimen",
+            "pid": "tepapa:collection/object/538237",
+            "iri": "http://tepapa.govt.nz/collection/object/538237",
+            "href": "https://data.tepapa.govt.nz/collection/object/538237"
+        },
+        {
+            "id": 538247,
+            "type": "Specimen",
+            "pid": "tepapa:collection/object/538247",
+            "iri": "http://tepapa.govt.nz/collection/object/538247",
+            "href": "https://data.tepapa.govt.nz/collection/object/538247"
         }
     ],
-    "pid": "tepapa:collection/group/17794",
-    "iri": "http://tepapa.govt.nz/collection/group/17794",
-    "href": "https://data.tepapa.govt.nz/collection/group/17794",
+    "pid": "tepapa:collection/group/17216",
+    "iri": "http://tepapa.govt.nz/collection/group/17216",
+    "href": "https://data.tepapa.govt.nz/collection/group/17216",
     "_meta": {
-        "created": "2018-02-27T17:09:19Z",
-        "modified": "2018-02-27T17:09:19Z",
+        "created": "2017-10-30T20:52:45Z",
+        "modified": "2018-07-23T05:24:47Z",
         "qualityScore": 1
     }
 }
