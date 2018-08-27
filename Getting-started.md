@@ -261,7 +261,7 @@ For more details on searching see Collections Online's [search tips](https://col
 For the full syntax available see the
 [Elastic query string syntax guide](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html#query-string-syntax).
 
-## Prototype search limitations
+## Version 1 search limitations
 
 * Field search is not possible against nested fields, for example
 [`collection:Art`](https://data.tepapa.govt.nz/collection/search/?q=collection:Art)
