@@ -1833,6 +1833,8 @@ Type IRI: `ore:Aggregation`
 
 A set of objects, narratives, other groups, etc. grouped together by Te Papa staff for a specific purpose, such as an exhibition, digital product, etc.
 
+Note that aggregated objects do not include a `title` field and all show the type `Specimen` (which may be incorrect). Follow each `href` to retrieve each complete object record.
+
 ```json
 GET https://data.tepapa.govt.nz/collection/group/17216
 
