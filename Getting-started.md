@@ -19,8 +19,6 @@ see [About Collections Online](https://www.tepapa.govt.nz/discover-collections/c
 
 # Basic API usage
 
-(Note that this API is a prototype only available internally to Te Papa staff.)
-
 You can use the API directly in your application or web browser without authentication:
 
 https://data.tepapa.govt.nz/collection/search/?q=kiwi
@@ -68,7 +66,10 @@ Search
 
 ### API keys
 
-If you have been given an API key, you must use it in the header of every request.
+To get an API key, please read our terms and conditions, then 
+[Register for a Collections API Key](https://data.tepapa.govt.nz/docs/register.html).
+
+When you receive your API key, you must use it in the header of every request.
 
 ```json
 GET https://data.tepapa.govt.nz/collection/search
