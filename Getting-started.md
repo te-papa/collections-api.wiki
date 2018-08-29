@@ -19,17 +19,16 @@ see [About Collections Online](https://www.tepapa.govt.nz/discover-collections/c
 
 # Basic API usage
 
-You can use the API directly in your application or web browser without authentication:
+You need a free authentication key to use the Collections API - either a one-hour guest key, or register to get your own permanent key.
 
-https://data.tepapa.govt.nz/collection/search/?q=kiwi
+The best place to start is with the `/object` endpoint - all the images and entities branch out from there. For example:
 
-(If your browser asks you to save a file, you may need to install an extension
-so you can view the API response directly in your browser, for example JSONView for
-[Chrome](https://chrome.google.com/webstore/detail/jsonview/chklaanhfefbnpoihckbnefhakgolnmc?hl=en) |
-[Firefox](https://addons.mozilla.org/en-US/firefox/addon/jsonview/) |
-[Safari](https://extensions.apple.com/details/?id=com.acrogenesis.jsonview-56Q494QF3L).)
+https://data.tepapa.govt.nz/collection/object/?q=kiwi
 
-Try out our [API Browser](https://data.tepapa.govt.nz/docs/apibrowser.html) to design common API request IRIs and view the data.
+Try out our [API Browser](https://data.tepapa.govt.nz/docs/apibrowser.html) to view the live data and to help you design common API request IRIs.
+
+It is not possible to access the API directly in your web browser without manipulating the request headers it sends.
+Two popular software alternatives are [Postman](https://www.getpostman.com/) and [curl](https://curl.haxx.se/).
 
 ## Requests
 
@@ -66,16 +65,28 @@ Search
 
 ### API keys
 
-To get an API key, please read our terms and conditions, then 
-[Register for a Collections API Key](https://data.tepapa.govt.nz/docs/register.html).
+To get a permanent API key: please read our [Collections API Terms and Conditions](), then [Register for a Collections API Key](https://data.tepapa.govt.nz/docs/register.html).
 
-When you receive your API key, you must use it in the header of every request.
+To get a one-hour guest key for prototyping: call the API without authentication and the response will contain a guest key for you to use.
 
 ```json
+GET https://data.tepapa.govt.nz/collection/object
+
+{
+  "error":"Unauthorized",
+  "guestToken":"1234567890"
+}
+```
+
+When you receive your API key (guest or permanent), you must use it in the header of every request.
+
+```
 GET https://data.tepapa.govt.nz/collection/search
 x-api-key: 1234567890
 Accept: application/json
 ```
+
+See below for details on Rate Limiting of your API requests.
 
 ## Responses
 
@@ -97,7 +108,7 @@ JSON-LD
 
 ### Data objects
 
-Below are the main data object types, for full details see the [Object Model](Collections-API-Object-Model).
+These are the main data object types, for full details see the [Object Model](Collections-API-Object-Model).
 
 Collection resources
 * [`Object`](Collections-API-Object-Model#object) - collection object
@@ -192,7 +203,7 @@ GET https://data.tepapa.govt.nz/collection/agent/1502
 
 ## Rate limiting
 
-The API is usable without authentication in small to medium applications - up to 10 requests per second.
+Your permanent API key is usable in small to medium applications - up to 10 requests per second.
 Contact us if you need higher performance.
 
 If you get a response status code 429 it means you have sent too many requests - it resets automatically once your requests are below the rate limit again.
