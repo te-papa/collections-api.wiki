@@ -1,4 +1,4 @@
-# Te Papa collections
+# About Te Papa's collections
 
 The Collections API gives your system access to over 800,000 items in the
 [Museum of New Zealand Te Papa Tongarewa catalogue](http://collections.tepapa.govt.nz/).
