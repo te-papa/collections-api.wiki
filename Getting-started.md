@@ -2,7 +2,7 @@
 
 The Collections API gives your system access to over 800,000 items in the
 [Museum of New Zealand Te Papa Tongarewa catalogue](http://collections.tepapa.govt.nz/).
-Over 150,000 items have images attached (a total of over 200,000 images - including over 100,000 images which may be freely downloaded).
+Over 150,000 items have images attached (a total of over 200,000 images - including over 60,000 images which may be freely downloaded).
 
 Te Papa collects items that have [iconic value to Aotearoa New Zealand](https://www.tepapa.govt.nz/about/collections):
 * Arts
