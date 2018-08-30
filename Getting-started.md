@@ -19,7 +19,7 @@ see [About Collections Online](https://www.tepapa.govt.nz/discover-collections/c
 
 # Basic API usage
 
-You need a free authentication key to use the Collections API - either a one-hour guest key, or register to get your own permanent key.
+You need a free authentication key to use the Collections API - either a one-hour guest key, or [register](https://data.tepapa.govt.nz/docs/register.html) to get your own permanent key.
 
 The best place to start is with the `/object` endpoint - all the images and entities branch out from there. For example:
 
