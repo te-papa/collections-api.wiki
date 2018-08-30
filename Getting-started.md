@@ -23,11 +23,11 @@ You need a free authentication key to use the Collections API - either a one-hou
 
 The best place to start is with the `/object` endpoint - all the images and entities branch out from there. For example:
 
-https://data.tepapa.govt.nz/collection/object/?q=kiwi
+`https://data.tepapa.govt.nz/collection/object/?q=kiwi`
 
 Try out our [API Browser](https://data.tepapa.govt.nz/docs/apibrowser.html) to view the live data and to help you design common API request IRIs.
 
-It is not possible to access the API directly in your web browser without manipulating the request headers it sends.
+Note: It is not possible to access the API directly in your web browser without manipulating the request headers it sends.
 Two popular software alternatives are [Postman](https://www.getpostman.com/) and [curl](https://curl.haxx.se/).
 
 ## Requests
