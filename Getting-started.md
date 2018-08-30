@@ -41,6 +41,8 @@ The following REST verbs are used:
 
 ### API endpoints
 
+This is a summary of the endpoints. For full details, parameters, error codes, etc. see the [API reference documentation](https://data.tepapa.govt.nz/docs/).
+
 Collection resources
 * [`/object`](https://data.tepapa.govt.nz/collection/object) - the catalogue (cultural heritage items and biodiversity specimens)
 * [`/topic`](https://data.tepapa.govt.nz/collection/topic) - Te Papa documents describing a topic
