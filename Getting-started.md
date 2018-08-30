@@ -65,7 +65,7 @@ Search
 
 ### API keys
 
-To get a permanent API key: please read our [Collections API Terms and Conditions](), then [Register for a Collections API Key](https://data.tepapa.govt.nz/docs/register.html).
+To get a permanent API key: please read our [Collections API Terms and Conditions (pdf)](https://www.tepapa.govt.nz/sites/default/files/collections_api_terms_of_use.pdf), then [Register for a Collections API Key](https://data.tepapa.govt.nz/docs/register.html).
 
 To get a one-hour guest key for prototyping: call the API without authentication and the response will contain a guest key for you to use.
 
