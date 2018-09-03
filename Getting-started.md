@@ -65,6 +65,7 @@ Search
 * [`/search`](https://data.tepapa.govt.nz/collection/search) - search across all the above resources (each resource can also be searched directly)
 * [`/scroll`](https://data.tepapa.govt.nz/collection/scroll) - a special search for retrieving large sets of records
 
+<a name="apikeys"></a>
 ### API keys
 
 To get a permanent API key: please read our [Collections API Terms and Conditions (pdf)](https://www.tepapa.govt.nz/sites/default/files/collections_api_terms_of_use.pdf), then [Register for a Collections API Key](https://data.tepapa.govt.nz/docs/register.html).
@@ -82,9 +83,17 @@ GET https://data.tepapa.govt.nz/collection/object
 
 When you receive your API key (guest or permanent), you must use it in the header of every request.
 
+Guest key (Authorization and Bearer)
 ```
-GET https://data.tepapa.govt.nz/collection/search
-x-api-key: 1234567890
+GET https://data.tepapa.govt.nz/collection/object
+Authorization: Bearer 1234567890
+Accept: application/json
+```
+
+Permanent key (x-api-key)
+```
+GET https://data.tepapa.govt.nz/collection/object
+x-api-key: ABCDEFG
 Accept: application/json
 ```
 
