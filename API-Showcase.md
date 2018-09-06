@@ -10,7 +10,7 @@ _By [Tim Sherratt](http://timsherratt.org/)_
 
 "Te Papa has a new collection API, so I thought I should have a poke around. This notebook is just a preliminary exploration — it's not intended as a tutorial or a guide. There may well be mistakes and misinterpretations. Nonetheless, it might help you get a feel for what's possible. In the future I'll add notebooks focused on specific tasks, but for now we're just going to follow our noses and see where we end up."
 
-[Jupyter interactive notebook](https://hub.mybinder.org/user/glam-workbench-te-papa-api-arwb0ynf/notebooks/Exploring-the-Te-Papa-collection-API.ipynb)
+[Jupyter interactive notebook](https://mybinder.org/v2/gh/GLAM-Workbench/te-papa-api/master?filepath=Exploring-the-Te-Papa-collection-API.ipynb)
 
 # Tuhi – draw and search #
 
