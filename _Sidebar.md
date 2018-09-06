@@ -1,5 +1,6 @@
 * [[Home]]
 * [[Getting started]]
+* [[Demos & Showcase|API-Showcase]]
 
 ***
 
@@ -7,6 +8,7 @@
 
 * [Resource endpoints](https://data.tepapa.govt.nz/docs/)
 * [[Object model|Collections-API-Object-Model]]
+* [[Search strategies|Search strategies]]
 
 ***
 
