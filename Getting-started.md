@@ -1,3 +1,15 @@
+On this page
+* [About Te Papa's collections](#about)
+* [Basic API usage](#usage)
+  * [Requests](#requests) - [API endpoints](#endpoints), [API keys](#apikeys)
+  * [Responses](#responses) - [Data formats](#formats), [Data objects](#objects), [Rate limiting](#ratelimiting)
+* [Searching](#searching)
+  * [Basic query syntax](#syntax)
+  * [Version 1 search limitations](#version1)
+  * [Pagination](#pagination)
+  * [Scrolling for large result sets](#scrolling)
+
+<a name="about"></a>
 # About Te Papa's collections
 
 The Collections API gives your system access to over 800,000 items in the
@@ -17,6 +29,7 @@ To find out more about the data coverage, image availability, copyright, etc.
 see [About Collections Online](https://www.tepapa.govt.nz/discover-collections/collections-online/about-collections-online)
 (the Collections Online catalogue is built using this Collections API).
 
+<a name="usage"></a>
 # Basic API usage
 
 You need a free authentication key to use the Collections API - either a one-hour guest key (from the [API browser](https://data.tepapa.govt.nz/docs/apibrowser.html)), or [register](https://data.tepapa.govt.nz/docs/register.html) to get your own permanent key.
@@ -30,6 +43,7 @@ Try out our [API Browser](https://data.tepapa.govt.nz/docs/apibrowser.html) to v
 Note: It is not possible to access the API directly in your web browser without manipulating the request headers it sends.
 Two popular software alternatives are [Postman](https://www.getpostman.com/) and [curl](https://curl.haxx.se/).
 
+<a name="requests"></a>
 ## Requests
 
 The Collections API is based on [REST](http://en.wikipedia.org/wiki/Representational_state_transfer) principles:
@@ -39,6 +53,7 @@ The following REST verbs are used:
 * GET - for retrieving resources
 * POST - for sending complex retrieval requests
 
+<a name="endpoints"></a>
 ### API endpoints
 
 This is a summary of the endpoints. For full details, parameters, error codes, etc. see the [API reference documentation](https://data.tepapa.govt.nz/docs/).
@@ -99,8 +114,10 @@ Accept: application/json
 
 See below for details on Rate Limiting of your API requests.
 
+<a name="responses"></a>
 ## Responses
 
+<a name="formats"></a>
 ### Data formats
 
 Each API endpoint provides one data format:
@@ -117,6 +134,7 @@ JSON-LD
 * Use HTTP request header: `Accept: application/ld+json`
 * (Note that JSON-LD is currently experimental)
 
+<a name="objects"></a>
 ### Data objects
 
 These are the main data object types, for full details see the [Object Model](Collections-API-Object-Model).
@@ -212,6 +230,7 @@ GET https://data.tepapa.govt.nz/collection/agent/1502
 }
 ```
 
+<a name="ratelimiting"></a>
 ## Rate limiting
 
 Your permanent API key is usable in small to medium applications - up to 10 requests per second.
@@ -219,6 +238,7 @@ Contact us if you need higher performance.
 
 If you get a response status code 429 it means you have sent too many requests - it resets automatically once your requests are below the rate limit again.
 
+<a name="searching"></a>
 # Searching
 
 Specify your query terms in the `q` query string parameter.
@@ -263,6 +283,7 @@ GET https://data.tepapa.govt.nz/collection/search/?q=kiwi&size=1
 }
 ```
 
+<a name="syntax"></a>
 ## Basic query syntax
 
 | Query type | Example
@@ -284,6 +305,7 @@ For more details on searching see Collections Online's [search tips](https://col
 For the full syntax available see the
 [Elastic query string syntax guide](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html#query-string-syntax).
 
+<a name="version1"></a>
 ## Version 1 search limitations
 
 * Field search is not possible against nested fields, for example
@@ -294,6 +316,7 @@ is possible, but not `production:mccahon` or `production.contributor.title:mccah
 [`collection:Art`](https://data.tepapa.govt.nz/collection/search/?q=collection:Art)
 is fine, but not `collection:art`.
 
+<a name="pagination"></a>
 ## Pagination
 
 You can retrieve large result sets in chunks by making multiple requests to retrieve
@@ -305,6 +328,7 @@ each 'page'. Use the `from` and `size` query string parameters
 
 Note that `from` starts from `0`. The default page size is 100 and the maximum is 10,000.
 
+<a name="scrolling"></a>
 ## Scrolling for large result sets
 
 Standard search queries (above) have a fixed maximum limit of 50,000 results -
