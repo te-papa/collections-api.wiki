@@ -300,10 +300,10 @@ GET https://data.tepapa.govt.nz/collection/search/?q=kiwi&size=1
 |  | `q=title:(john AND smith)`
 | Limit by field search | `q=kiwi AND collection:TaongaMāori`
 
-For more details on searching see Collections Online's [search tips](https://collections.tepapa.govt.nz/searchtips)
-
-For the full syntax available see the
-[Elastic query string syntax guide](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html#query-string-syntax).
+For more details on searching see:
+* Syntax examples - [Collections Online's search tips](https://collections.tepapa.govt.nz/searchtips)
+* Advanced searching - [API search strategies](Search-strategies)
+* The full syntax available - [Elastic query string syntax guide](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html#query-string-syntax).
 
 <a name="version1"></a>
 ## Version 1 search limitations
