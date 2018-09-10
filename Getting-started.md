@@ -385,8 +385,11 @@ Location: /scroll/DnF1ZXJ5k...m83bzNuRVE?duration=2
 GET https://data.tepapa.govt.nz/collection/scroll/DnF1ZXJ5k...m83bzNuRVE=?duration=2
 
 Status: 204
-
 ```
+
+Scroll documentation:
+* [Scroll POST search](https://data.tepapa.govt.nz/docs/resource_SearchResource.html#resource_SearchResource_scrolledSearch_POST)
+* [Scroll GET resource](https://data.tepapa.govt.nz/docs/resource_ScrollResource.html)
 
 ### Image credits
 
