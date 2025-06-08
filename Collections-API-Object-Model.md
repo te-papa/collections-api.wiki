@@ -82,6 +82,8 @@ id    | int    | Persistent internal ID (unique within each endpoint)| `12345` |
 pid    | string | Persistent namespaced identifier (in development) | `tepapa:collection/object/12345` | -
 iri    | string | Persistent IRI (in development) | `http://tepapa.govt.nz/collection/object/12345` | -
 href   | string | API IRI for this record | `https://data.tepapa.govt.nz/collection/object/12345` | -
+rightsHolder   | string | Owner of the record data | `Museum of New Zealand Te Papa Tongarewa` | -
+accessRights   | string | Link to detailed API access rights information | `https://www.tepapa.govt.nz/api-terms-of-use` | -
 
 Search results contain the following fields.
 
@@ -463,6 +465,8 @@ GET https://data.tepapa.govt.nz/collection/object/38664
     "pid": "tepapa:collection/object/38664",
     "iri": "http://tepapa.govt.nz/collection/object/38664",
     "href": "https://data.tepapa.govt.nz/collection/object/38664",
+    "rightsHolder": "Museum of New Zealand Te Papa Tongarewa",
+    "accessRights": https://www.tepapa.govt.nz/api-terms-of-use,
     "_meta": {
         "created": "1996-06-27T07:58:19Z",
         "modified": "2017-04-11T03:47:31Z",
@@ -658,6 +662,8 @@ GET https://data.tepapa.govt.nz/collection/object/1264558
     "pid": "tepapa:collection/object/1264558",
     "iri": "http://tepapa.govt.nz/collection/object/1264558",
     "href": "https://data.tepapa.govt.nz/collection/object/1264558",
+    "rightsHolder": "Museum of New Zealand Te Papa Tongarewa",
+    "accessRights": https://www.tepapa.govt.nz/api-terms-of-use,
     "_meta": {
         "created": "2012-02-06T23:20:36Z",
         "modified": "2015-10-12T03:23:48Z",
@@ -887,6 +893,8 @@ GET https://data.tepapa.govt.nz/collection/topic/946
     "pid": "tepapa:collection/topic/946",
     "iri": "http://tepapa.govt.nz/collection/topic/946",
     "href": "https://data.tepapa.govt.nz/collection/topic/946",
+    "rightsHolder": "Museum of New Zealand Te Papa Tongarewa",
+    "accessRights": https://www.tepapa.govt.nz/api-terms-of-use,
     "_meta": {
         "created": "2009-01-25T22:41:34Z",
         "modified": "2009-07-15T21:34:07Z",
@@ -959,6 +967,8 @@ GET https://data.tepapa.govt.nz/collection/media/15219
     "pid": "tepapa:collection/media/15219",
     "iri": "http://tepapa.govt.nz/collection/media/15219",
     "href": "https://data.tepapa.govt.nz/collection/media/15219",
+    "rightsHolder": "Museum of New Zealand Te Papa Tongarewa",
+    "accessRights": https://www.tepapa.govt.nz/api-terms-of-use,
     "_meta": {
         "created": "2005-06-03T04:11:42Z",
         "modified": "2009-07-09T06:20:50Z"
@@ -1147,6 +1157,8 @@ GET https://data.tepapa.govt.nz/collection/agent/1502
     "pid": "tepapa:collection/agent/1502",
     "iri": "http://tepapa.govt.nz/collection/agent/1502",
     "href": "https://data.tepapa.govt.nz/collection/agent/1502",
+    "rightsHolder": "Museum of New Zealand Te Papa Tongarewa",
+    "accessRights": https://www.tepapa.govt.nz/api-terms-of-use,
     "_meta": {
         "created": "2005-05-31T03:43:26Z",
         "modified": "2015-05-28T01:48:39Z",
@@ -1194,6 +1206,8 @@ GET https://data.tepapa.govt.nz/collection/agent/33017
     "pid": "tepapa:collection/agent/33017",
     "iri": "http://tepapa.govt.nz/collection/agent/33017",
     "href": "https://data.tepapa.govt.nz/collection/agent/33017",
+    "rightsHolder": "Museum of New Zealand Te Papa Tongarewa",
+    "accessRights": https://www.tepapa.govt.nz/api-terms-of-use,
     "_meta": {
         "created": "2008-03-10T01:28:05Z",
         "modified": "2014-05-16T04:00:18Z",
@@ -1246,6 +1260,8 @@ GET https://data.tepapa.govt.nz/collection/agent/31713
     "pid": "tepapa:collection/agent/31713",
     "iri": "http://tepapa.govt.nz/collection/agent/31713",
     "href": "https://data.tepapa.govt.nz/collection/agent/31713",
+    "rightsHolder": "Museum of New Zealand Te Papa Tongarewa",
+    "accessRights": https://www.tepapa.govt.nz/api-terms-of-use,
     "_meta": {
         "created": "2007-07-13T01:33:35Z",
         "modified": "2014-05-19T22:26:38Z",
@@ -1304,6 +1320,8 @@ GET https://data.tepapa.govt.nz/collection/place/2750195
     "pid": "tepapa:collection/place/2750195",
     "iri": "http://tepapa.govt.nz/collection/place/2750195",
     "href": "https://data.tepapa.govt.nz/collection/place/2750195",
+    "rightsHolder": "Museum of New Zealand Te Papa Tongarewa",
+    "accessRights": https://www.tepapa.govt.nz/api-terms-of-use,
     "_meta": {
         "created": "2008-01-24T04:56:21Z",
         "modified": "2010-07-30T03:46:54Z",
@@ -1541,6 +1559,8 @@ GET https://data.tepapa.govt.nz/collection/document/3817
     "pid": "tepapa:collection/document/3817",
     "iri": "http://tepapa.govt.nz/collection/document/3817",
     "href": "https://data.tepapa.govt.nz/collection/document/3817",
+    "rightsHolder": "Museum of New Zealand Te Papa Tongarewa",
+    "accessRights": https://www.tepapa.govt.nz/api-terms-of-use,
     "_meta": {
         "created": "2012-08-23T01:40:36Z",
         "modified": "2018-03-01T02:02:35Z",
@@ -1666,6 +1686,8 @@ GET https://data.tepapa.govt.nz/collection/taxon/10352
     "pid": "tepapa:collection/taxon/10352",
     "iri": "http://tepapa.govt.nz/collection/taxon/10352",
     "href": "https://data.tepapa.govt.nz/collection/taxon/10352",
+    "rightsHolder": "Museum of New Zealand Te Papa Tongarewa",
+    "accessRights": https://www.tepapa.govt.nz/api-terms-of-use,
     "_meta": {
         "created": "2005-05-31T05:33:21Z",
         "modified": "2011-06-29T21:49:45Z",
@@ -1738,6 +1760,8 @@ GET https://data.tepapa.govt.nz/collection/category/305
     "pid": "tepapa:collection/category/305",
     "href": "https://data.tepapa.govt.nz/collection/category/305",
     "iri": "http://tepapa.govt.nz/collection/category/305",
+    "rightsHolder": "Museum of New Zealand Te Papa Tongarewa",
+    "accessRights": https://www.tepapa.govt.nz/api-terms-of-use,
     "_meta": {
         "created": "2008-08-25T00:05:27Z",
         "modified": "2014-01-27T03:03:14Z",
@@ -1816,6 +1840,8 @@ GET https://data.tepapa.govt.nz/collection/fieldcollection/200030
     "pid": "tepapa:collection/fieldcollection/200030",
     "iri": "http://tepapa.govt.nz/collection/fieldcollection/200030",
     "href": "https://data.tepapa.govt.nz/collection/fieldcollection/200030",
+    "rightsHolder": "Museum of New Zealand Te Papa Tongarewa",
+    "accessRights": https://www.tepapa.govt.nz/api-terms-of-use,
     "_meta": {
         "created": "2009-05-22T00:57:10Z",
         "modified": "2015-05-13T01:44:59Z",
@@ -1861,6 +1887,8 @@ GET https://data.tepapa.govt.nz/collection/group/17216
     "pid": "tepapa:collection/group/17216",
     "iri": "http://tepapa.govt.nz/collection/group/17216",
     "href": "https://data.tepapa.govt.nz/collection/group/17216",
+    "rightsHolder": "Museum of New Zealand Te Papa Tongarewa",
+    "accessRights": https://www.tepapa.govt.nz/api-terms-of-use,
     "_meta": {
         "created": "2017-10-30T20:52:45Z",
         "modified": "2018-07-23T05:24:47Z",
