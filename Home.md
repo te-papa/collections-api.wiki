@@ -4,10 +4,10 @@ Find out how to use the API: [Getting started](Getting-started)
 
 Contact us: We would love to hear what you are working on and any feedback/suggestions you have - collections.api@tepapa.govt.nz
 
-## Change notice - new fields, rightsHolder and accessRights
-_9 June 2025_
+## Change notice - new fields, rightsHolder and accessRights (COMPLETE!)
+_16 June 2025_
 
-Two Dublin Core fields are shortly being added to all API records.
+Two Dublin Core fields have been added to all API records.
 * [rightsHolder](http://purl.org/dc/terms/rightsHolder) – the name of the entity that owns the record data
 * [accessRights](http://purl.org/dc/terms/accessRights) – information about the access rights that apply to the record data (not images), commonly given as a url
 
