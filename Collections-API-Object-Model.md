@@ -491,6 +491,13 @@ This makes it possible to study the species' distribution across the country ove
 Each specimen is in 1 of 11 [collection areas](#collectionarea).
 The area name appears in the `collection` field of each specimen record.
 
+Locality data for threatened species may be restricted. If so, coordinates and precise locality values will be removed and the record will include:
+
+```json
+"informationWithheld": "Precise location information not given for threatened species",
+"dataGeneralizations": "Coordinates and precise locality data removed",
+```
+
 ```json
 GET https://data.tepapa.govt.nz/collection/object/1264558
 
@@ -1062,6 +1069,13 @@ GET https://data.tepapa.govt.nz/collection/agent/1502
             "title": "Virtual International Authority File",
             "contentUrl": "http://viaf.org/viaf/42782200/",
             "iri": "http://viaf.org/viaf/42782200/"
+        }
+    ],
+    "identifiers": [
+        {
+            "type": "Identifier",
+            "identifier": "Q5145349",
+            "title": "Wikidata",
         }
     ],
     "isReferencedBy": [
