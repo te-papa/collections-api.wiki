@@ -224,6 +224,21 @@ GET https://data.tepapa.govt.nz/collection/agent/1502
     "familyName": "McCahon",
     "givenName": "Colin",
     "gender": "Male",
+    "related": [
+        {
+            "type": "WebPage",
+            "title": "Wikidata",
+            "contentUrl": "https://www.wikidata.org/wiki/Q5145349",
+            "iri": "https://www.wikidata.org/wiki/Q5145349"
+        }
+    ],
+    "identifiers": [
+        {
+            "type": "Identifier",
+            "identifier": "Q5145349",
+            "title": "Wikidata",
+        }
+    ],
     "pid": "tepapa:collection/agent/1502",
     "iri": "http://tepapa.govt.nz/collection/agent/1502",
     "href": "https://data.tepapa.govt.nz/collection/agent/1502"
